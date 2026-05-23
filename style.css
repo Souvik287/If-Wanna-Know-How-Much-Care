@@ -1,0 +1,965 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    width:100%;
+    height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:black;
+
+    font-family:'Poppins',sans-serif;
+}
+
+/* BACKGROUND GLOW */
+
+body::before{
+    content:'';
+    position:absolute;
+    inset:0;
+
+    background:
+    radial-gradient(circle at center,
+    rgba(255,0,120,.18),
+    transparent 65%);
+}
+
+/* FLOATING HEARTS */
+
+.hearts{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    z-index:1;
+}
+
+.heart{
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    border:2px solid #ff4da6;
+
+    transform:rotate(45deg);
+
+    animation:float linear infinite;
+
+    opacity:.5;
+
+    box-shadow:
+    0 0 12px #ff4da6,
+    0 0 30px #ff4da6,
+    0 0 60px #ff4da6;
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+
+    position:absolute;
+
+    width:18px;
+    height:18px;
+
+    border:2px solid #ff4da6;
+
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-10px;
+    left:0;
+}
+
+.heart::after{
+    left:-10px;
+    top:0;
+}
+
+@keyframes float{
+
+    0%{
+        transform:
+        translateY(100vh)
+        rotate(45deg);
+
+        opacity:0;
+    }
+
+    10%{
+        opacity:.5;
+    }
+
+    100%{
+        transform:
+        translateY(-120vh)
+        rotate(45deg);
+
+        opacity:0;
+    }
+}
+
+/* BOOK */
+
+.book-container{
+    position:relative;
+    z-index:50;
+}
+
+.book{
+    width:760px;
+    height:500px;
+    position:relative;
+    perspective:2500px;
+}
+
+/* PAGES */
+
+.page,
+.final-page{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    transform-origin:left center;
+
+    transition:transform 1.4s ease;
+
+    transform-style:preserve-3d;
+}
+
+/* STACKING */
+
+.cover-page{
+    z-index:5;
+}
+
+.page:nth-child(2){
+    z-index:4;
+}
+
+.page:nth-child(3){
+    z-index:3;
+}
+
+.page:nth-child(4){
+    z-index:2;
+}
+
+.final-page{
+    z-index:1;
+}
+
+/* FLIP */
+
+.page.flipped{
+    transform:rotateY(-180deg);
+}
+
+/* PAGE FRAME */
+
+.page-frame{
+
+    position:relative;
+
+    width:100%;
+    height:100%;
+
+    background:#fffdf8;
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    border:2px solid rgba(255,77,166,.10);
+
+    box-shadow:
+    0 0 25px rgba(255,255,255,.05),
+    0 0 70px rgba(255,0,120,.08),
+    0 15px 40px rgba(0,0,0,.25);
+}
+
+/* INNER BORDER */
+
+.page-frame::before{
+
+    content:'';
+
+    position:absolute;
+
+    inset:14px;
+
+    border:1.5px solid rgba(255,77,166,.12);
+
+    border-radius:10px;
+}
+
+/* FOLDED CORNER */
+
+.page-frame::after{
+
+    content:'';
+
+    position:absolute;
+
+    top:0;
+    right:0;
+
+    width:120px;
+    height:120px;
+
+    background:#f3f3f3;
+
+    clip-path:polygon(100% 0,0 0,100% 100%);
+}
+
+/* COVER */
+
+.cover-content{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    position:relative;
+
+    z-index:2;
+}
+
+.cover-content h1{
+
+    font-family:'Patrick Hand',cursive;
+
+    font-size:4rem;
+
+    line-height:1.05;
+
+    color:#111;
+
+    text-align:center;
+}
+
+/* HEART */
+
+.cover-heart{
+
+    position:relative;
+
+    width:34px;
+    height:34px;
+
+    border:3px solid #ff4da6;
+
+    transform:rotate(45deg);
+
+    margin-top:40px;
+
+    box-shadow:
+    0 0 12px #ff4da6,
+    0 0 30px #ff4da6,
+    0 0 60px #ff4da6;
+}
+
+.cover-heart::before,
+.cover-heart::after{
+
+    content:'';
+
+    position:absolute;
+
+    width:34px;
+    height:34px;
+
+    border:3px solid #ff4da6;
+
+    border-radius:50%;
+}
+
+.cover-heart::before{
+    top:-19px;
+    left:0;
+}
+
+.cover-heart::after{
+    left:-19px;
+    top:0;
+}
+
+/* COVER TEXT */
+
+.cover-content p{
+
+    position:absolute;
+
+    bottom:40px;
+
+    font-size:1rem;
+
+    color:#777;
+
+    letter-spacing:1px;
+}
+
+/* PAGE CONTENT */
+
+.page-content{
+
+    position:relative;
+
+    z-index:2;
+
+    padding:55px;
+
+    font-family:'Patrick Hand',cursive;
+
+    font-size:2rem;
+
+    line-height:1.7;
+
+    color:#222;
+}
+
+/* TAP */
+
+.tap{
+
+    position:absolute;
+
+    bottom:25px;
+    right:35px;
+
+    font-size:1rem;
+
+    color:#888;
+
+    z-index:2;
+}
+
+/* FINAL PAGE */
+
+.final-love{
+
+    width:100%;
+    height:100%;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    font-family:'Patrick Hand',cursive;
+
+    font-size:4rem;
+
+    line-height:1.3;
+
+    color:#ff4da6;
+
+    text-shadow:
+    0 0 12px #ff4da6,
+    0 0 30px #ff4da6,
+    0 0 60px #ff4da6,
+    0 0 100px #ff4da6;
+
+    animation:pulse 2s infinite;
+
+    position:relative;
+
+    z-index:2;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.03);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .book{
+        width:92vw;
+        height:78vh;
+    }
+
+    .cover-content h1{
+        font-size:2.8rem;
+    }
+
+    .page-content{
+        padding:30px;
+        font-size:1.3rem;
+    }
+
+    .final-love{
+        font-size:2rem;
+    }
+}
+/* =========================
+UPDATED SPOTIFY STYLE PLAYER
+SMALLER + LOWER + ICON PLAY BUTTON
+REPLACE YOUR OLD MUSIC PLAYER CSS
+========================= */
+
+.music-player{
+
+    position:absolute;
+
+    bottom:18px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:78%;
+
+    padding:18px 22px;
+
+    border-radius:28px;
+
+    background:
+    rgba(255,255,255,.94);
+
+    border:1px solid rgba(255,182,193,.25);
+
+    box-shadow:
+    0 10px 25px rgba(255,105,180,.12),
+    0 0 30px rgba(255,105,180,.08);
+
+    backdrop-filter:blur(20px);
+
+    z-index:999;
+}
+
+/* CONTROLS */
+
+.controls{
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:14px;
+}
+
+/* BUTTON BASE */
+
+.control-btn{
+
+    border:none;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    transition:.25s ease;
+}
+
+/* =========================
+PLAY BUTTON
+========================= */
+
+#playBtn{
+
+    width:62px;
+    height:62px;
+
+    border-radius:50%;
+
+    background:#ff4da6;
+
+    position:relative;
+
+    border:none;
+
+    cursor:pointer;
+
+    overflow:hidden;
+
+    font-size:0;
+
+    color:transparent;
+
+    display:flex;
+
+    justify-content:center;
+    align-items:center;
+
+    transition:.25s ease;
+
+    box-shadow:
+    0 0 15px rgba(255,77,166,.35),
+    0 0 35px rgba(255,77,166,.18);
+}
+
+/* REMOVE TEXT */
+
+#playBtn span,
+#playBtn p,
+#playBtn div{
+
+    display:none;
+}
+
+/* PLAY ICON */
+
+#playBtn::before{
+
+    content:'';
+
+    position:absolute;
+
+    width:0;
+    height:0;
+
+    border-top:12px solid transparent;
+    border-bottom:12px solid transparent;
+
+    border-left:18px solid white;
+
+    left:53%;
+    top:50%;
+
+    transform:
+    translate(-50%,-50%);
+}
+
+/* PAUSE ICON */
+
+#playBtn.pause::before{
+
+    width:18px;
+    height:18px;
+
+    border:none;
+
+    background:
+    linear-gradient(
+        to right,
+        white 0%,
+        white 35%,
+        transparent 35%,
+        transparent 65%,
+        white 65%,
+        white 100%
+    );
+
+    left:50%;
+}
+
+/* HOVER */
+
+#playBtn:hover{
+
+    transform:scale(1.06);
+
+    background:#ff2f97;
+}
+
+/* =========================
+LOOP BUTTON
+========================= */
+
+#loopBtn{
+
+    width:48px;
+    height:48px;
+
+    border-radius:50%;
+
+    background:#f5f5f5;
+
+    color:#666;
+
+    font-size:1.2rem;
+
+    border:1px solid rgba(0,0,0,.05);
+}
+
+/* LOOP ACTIVE */
+
+#loopBtn.active{
+
+    background:#ffedf6;
+
+    color:#ff4da6;
+
+    box-shadow:
+    0 0 12px rgba(255,77,166,.22);
+}
+
+/* LOOP HOVER */
+
+#loopBtn:hover{
+
+    transform:scale(1.05);
+
+    background:#ffe3f1;
+}
+
+/* =========================
+TIME SECTION
+========================= */
+
+.time-container{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+}
+
+/* TIME TEXT */
+
+.time-container span{
+
+    font-size:.9rem;
+
+    color:#555;
+
+    min-width:40px;
+
+    text-align:center;
+
+    font-weight:500;
+}
+
+/* =========================
+PROGRESS BAR
+========================= */
+
+#progressBar{
+
+    flex:1;
+
+    height:5px;
+
+    appearance:none;
+
+    border-radius:20px;
+
+    background:#ddd;
+
+    cursor:pointer;
+
+    overflow:hidden;
+}
+
+/* CHROME */
+
+#progressBar::-webkit-slider-thumb{
+
+    appearance:none;
+
+    width:16px;
+    height:16px;
+
+    border-radius:50%;
+
+    background:#ff4da6;
+
+    border:none;
+
+    box-shadow:
+    -400px 0 0 400px #ff4da6;
+}
+
+/* FIREFOX */
+
+#progressBar::-moz-range-thumb{
+
+    width:16px;
+    height:16px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#ff4da6;
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .music-player{
+
+        width:88%;
+
+        bottom:14px;
+
+        padding:15px;
+    }
+
+    #playBtn{
+
+        width:54px;
+        height:54px;
+    }
+
+    #loopBtn{
+
+        width:42px;
+        height:42px;
+    }
+
+    .time-container span{
+
+        font-size:.8rem;
+    }
+}
+/* =========================
+HEART ARC
+REPLACE YOUR OLD HEART ARC CSS COMPLETELY
+========================= */
+
+.heart-arc{
+
+    position:absolute;
+
+    top:20px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:520px;
+    height:320px;
+
+    z-index:1;
+
+    pointer-events:none;
+}
+
+/* HEARTS */
+
+.heart-arc span{
+
+    position:absolute;
+
+    opacity:0;
+
+    font-size:2rem;
+
+    transform:
+    scale(.2);
+
+    filter:
+    drop-shadow(0 0 8px rgba(255,77,166,.55))
+    drop-shadow(0 0 20px rgba(255,77,166,.35));
+}
+
+/* START ANIMATION */
+
+.heart-arc.show-arc span{
+
+    animation:
+    revealHeart 1s forwards;
+
+    animation-delay:
+    calc(var(--i) * 1.2s);
+}
+
+/* =========================
+LEFT SIDE
+========================= */
+
+.heart-arc span:nth-child(1){
+
+    left:60px;
+    top:210px;
+}
+
+.heart-arc span:nth-child(2){
+
+    left:35px;
+    top:165px;
+}
+
+.heart-arc span:nth-child(3){
+
+    left:45px;
+    top:115px;
+}
+
+.heart-arc span:nth-child(4){
+
+    left:80px;
+    top:70px;
+}
+
+.heart-arc span:nth-child(5){
+
+    left:135px;
+    top:35px;
+}
+
+.heart-arc span:nth-child(6){
+
+    left:205px;
+    top:18px;
+}
+
+.heart-arc span:nth-child(7){
+
+    left:255px;
+    top:28px;
+}
+
+.heart-arc span:nth-child(8){
+
+    left:250px;
+    top:75px;
+}
+
+/* =========================
+RIGHT SIDE
+========================= */
+
+.heart-arc span:nth-child(9){
+
+    right:250px;
+    top:75px;
+}
+
+.heart-arc span:nth-child(10){
+
+    right:255px;
+    top:28px;
+}
+
+.heart-arc span:nth-child(11){
+
+    right:205px;
+    top:18px;
+}
+
+.heart-arc span:nth-child(12){
+
+    right:135px;
+    top:35px;
+}
+
+.heart-arc span:nth-child(13){
+
+    right:80px;
+    top:70px;
+}
+
+.heart-arc span:nth-child(14){
+
+    right:45px;
+    top:115px;
+}
+
+.heart-arc span:nth-child(15){
+
+    right:35px;
+    top:165px;
+}
+
+.heart-arc span:nth-child(16){
+
+    right:60px;
+    top:210px;
+}
+
+/* =========================
+ANIMATION
+========================= */
+
+@keyframes revealHeart{
+
+    0%{
+
+        opacity:0;
+
+        transform:
+        scale(.2)
+        rotate(-20deg);
+    }
+
+    50%{
+
+        opacity:1;
+
+        transform:
+        scale(1.35)
+        rotate(10deg);
+    }
+
+    100%{
+
+        opacity:1;
+
+        transform:
+        scale(1)
+        rotate(0deg);
+    }
+}
+
+/* =========================
+LOVE TEXT ABOVE HEART
+========================= */
+
+.final-love{
+
+    position:relative;
+
+    z-index:2;
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .heart-arc{
+
+        width:92vw;
+        height:250px;
+
+        top:45px;
+    }
+
+    .heart-arc span{
+
+        font-size:1.4rem;
+    }
+}
